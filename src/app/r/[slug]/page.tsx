@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ResultsView } from "@/components/ResultsView";
 import { getPublicReportBySlug } from "@/lib/db";
 
-export const dynamic = "force-dynamic";
+// export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,

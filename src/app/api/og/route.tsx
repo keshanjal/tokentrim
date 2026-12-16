@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { NextRequest } from "next/server";
 import { getPublicReportBySlug } from "@/lib/db";
 
-export const runtime = "nodejs";
+// export const runtime = "nodejs";
 
 export async function GET(req: NextRequest) {
   const slug = req.nextUrl.searchParams.get("slug");
