@@ -31,8 +31,8 @@ export async function saveReport(input: SaveReportInput): Promise<void> {
       ${input.companyName ?? null},
       ${input.role ?? null},
       ${input.spendBand ?? null},
-      ${JSON.stringify(input.workload)}::jsonb,
-      ${JSON.stringify(input.report)}::jsonb
+      ${sql.json(input.workload as unknown as postgres.JSONValue)},
+      ${sql.json(input.report as unknown as postgres.JSONValue)}
     )
   `;
 }
@@ -52,7 +52,7 @@ export async function getPublicReportBySlug(
   const rows = await sql<
     Array<{
       public_slug: string;
-      report_json: WorkloadReport;
+      report_json: WorkloadReport | string;
       created_at: Date;
     }>
   >`
@@ -65,9 +65,14 @@ export async function getPublicReportBySlug(
   const row = rows[0];
   if (!row) return null;
 
+  const parsedReport =
+    typeof row.report_json === "string"
+      ? (JSON.parse(row.report_json) as WorkloadReport)
+      : row.report_json;
+
   return {
     publicSlug: row.public_slug,
-    report: row.report_json,
+    report: parsedReport,
     createdAt: row.created_at.toISOString(),
   };
 }
