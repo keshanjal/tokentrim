@@ -57,6 +57,7 @@ interface WorkloadFormProps {
   onChange: (lines: WorkloadLine[]) => void;
   onCalculate: () => void;
   inferredFields?: Record<string, string[]>;
+  calculating?: boolean;
 }
 
 export function WorkloadForm({
@@ -64,6 +65,7 @@ export function WorkloadForm({
   onChange,
   onCalculate,
   inferredFields = {},
+  calculating = false,
 }: WorkloadFormProps) {
   const [hydrated, setHydrated] = useState(false);
 
@@ -447,10 +449,11 @@ export function WorkloadForm({
       <div className="flex justify-end">
         <button
           type="button"
+          disabled={calculating}
           onClick={onCalculate}
-          className="rounded-lg bg-emerald-700 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2"
+          className="rounded-lg bg-emerald-700 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 focus:ring-offset-2 disabled:opacity-60"
         >
-          Calculate Savings
+          {calculating ? "Calculating..." : "Calculate Savings"}
         </button>
       </div>
     </section>

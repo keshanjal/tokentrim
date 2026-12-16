@@ -14,9 +14,19 @@ export default function HomePage() {
     Record<string, string[]>
   >({});
   const [report, setReport] = useState<WorkloadReport | null>(null);
+  const [calculating, setCalculating] = useState(false);
 
   const handleCalculate = () => {
-    setReport(analyzeWorkload(lines));
+    setCalculating(true);
+    setTimeout(() => {
+      setReport(analyzeWorkload(lines));
+      setCalculating(false);
+      setTimeout(() => {
+        document
+          .getElementById("results-heading")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 50);
+    }, 250);
   };
 
   return (
@@ -39,7 +49,7 @@ export default function HomePage() {
           onExtracted={(extracted, inferred) => {
             setLines(extracted);
             setInferredFields(inferred);
-            setReport(null); // Pause for user review before calculating
+            setReport(null);
           }}
         />
 
@@ -48,10 +58,15 @@ export default function HomePage() {
           onChange={setLines}
           onCalculate={handleCalculate}
           inferredFields={inferredFields}
+          calculating={calculating}
         />
 
         {report && (
-          <div className="space-y-6">
+          <div
+            className={`space-y-6 transition duration-200 ${
+              calculating ? "blur-[2px] opacity-60" : "blur-0 opacity-100"
+            }`}
+          >
             <ResultsView report={report} />
             <LeadCaptureForm workload={lines} report={report} />
           </div>

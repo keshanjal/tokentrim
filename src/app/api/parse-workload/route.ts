@@ -9,6 +9,8 @@ import {
   checkIpRateLimit,
 } from "@/lib/rate-limit";
 
+export const maxDuration = 30;
+
 const MODEL_CATALOG_SUMMARY = MODELS.map(
   (m) => `${m.id} (${m.provider}, ${m.tier})`
 ).join(", ");
@@ -74,8 +76,10 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
+  const groqKey = process.env.GROQ_API_KEY;
+  const geminiKey = process.env.GEMINI_API_KEY;
+
+  if (!groqKey && !geminiKey) {
     return NextResponse.json(
       {
         fallbackToManual: true,
@@ -98,16 +102,69 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
+  // 1. Primary: Groq (fast ~300ms structured JSON)
+  // 1. Primary: Groq (fast ~300ms structured JSON with 120B -> 20B fallback)
+  if (groqKey) {
+    const groqModels = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"];
+    for (const groqModel of groqModels) {
+      try {
+        const groqRes = await fetch(
+          "https://api.groq.com/openai/v1/chat/completions",
+          {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${groqKey}`,
+              "Content-Type": "application/json",
+            },
+            signal: AbortSignal.timeout(10_000),
+            body: JSON.stringify({
+              model: groqModel,
+              temperature: 0.1,
+              response_format: { type: "json_object" },
+              messages: [
+                { role: "system", content: SYSTEM_PROMPT },
+                { role: "user", content: reqCheck.data.description },
+              ],
+            }),
+          }
+        );
 
-  try {
-    const res = await fetch(
-      `[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$){apiKey}`,
-      {
+        if (groqRes.ok) {
+          const groqJson = (await groqRes.json()) as {
+            choices?: Array<{ message?: { content?: string } }>;
+          };
+          const rawText = groqJson.choices?.[0]?.message?.content ?? "";
+          const validated = parseAndValidateIntake(rawText);
+          if (validated.ok) {
+            return NextResponse.json({
+              fallbackToManual: false,
+              lines: validated.data.lines,
+            });
+          }
+        } else {
+          console.error(
+            `Groq (${groqModel}) error:`,
+            groqRes.status,
+            await groqRes.text()
+          );
+        }
+      } catch (err) {
+        console.error(`Groq (${groqModel}) request failed:`, err);
+      }
+    }
+  }
+  
+  // 2. Fallback: Gemini
+  if (geminiKey) {
+    try {
+      const endpoint =
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=" +
+        encodeURIComponent(geminiKey);
+
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        signal: controller.signal,
+        signal: AbortSignal.timeout(15_000),
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
           contents: [
@@ -118,53 +175,36 @@ export async function POST(req: NextRequest) {
             responseMimeType: "application/json",
           },
         }),
+      });
+
+      if (res.ok) {
+        const json = (await res.json()) as {
+          candidates?: Array<{
+            content?: { parts?: Array<{ text?: string }> };
+          }>;
+        };
+        const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
+        const validated = parseAndValidateIntake(rawText);
+        if (validated.ok) {
+          return NextResponse.json({
+            fallbackToManual: false,
+            lines: validated.data.lines,
+          });
+        }
+      } else {
+        console.error("Gemini API error:", res.status, await res.text());
       }
-    );
-
-    if (!res.ok) {
-      return NextResponse.json(
-        {
-          fallbackToManual: true,
-          error:
-            "AI parser is temporarily unavailable. Please use the manual form below.",
-        },
-        { status: 502 }
-      );
+    } catch (err) {
+      console.error("Gemini request failed:", err);
     }
-
-    const json = (await res.json()) as {
-      candidates?: Array<{
-        content?: { parts?: Array<{ text?: string }> };
-      }>;
-    };
-    const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
-    const validated = parseAndValidateIntake(rawText);
-
-    if (!validated.ok) {
-      return NextResponse.json(
-        {
-          fallbackToManual: true,
-          error:
-            "AI output could not be validated. Please review or enter fields manually below.",
-        },
-        { status: 422 }
-      );
-    }
-
-    return NextResponse.json({
-      fallbackToManual: false,
-      lines: validated.data.lines,
-    });
-  } catch {
-    return NextResponse.json(
-      {
-        fallbackToManual: true,
-        error:
-          "AI parser timed out. Please use the manual form below.",
-      },
-      { status: 504 }
-    );
-  } finally {
-    clearTimeout(timeout);
   }
+
+  return NextResponse.json(
+    {
+      fallbackToManual: true,
+      error:
+        "AI parser is temporarily unavailable. Please use the manual form below.",
+    },
+    { status: 502 }
+  );
 }
