@@ -121,7 +121,11 @@ export function ResultsView({
             href={ctaHref}
             className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-emerald-900 hover:bg-emerald-50"
           >
-            <PhoneCall className="h-4 w-4" aria-hidden="true" />
+            {ctaHref === "#save-report" ? (
+  <PhoneCall className="h-4 w-4" aria-hidden="true" />
+) : (
+  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+)}
             {ctaLabel}
           </a>
         </div>
