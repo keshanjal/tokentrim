@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://tokentrim-eight.vercel.app"),
   title: "TokenTrim by Meterline — LLM Cost Optimizer",
   description:
     "Audit your monthly LLM API spend across 6 providers using deterministic model downgrades, caching, batching, and routing.",
