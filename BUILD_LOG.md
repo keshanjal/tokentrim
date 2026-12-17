@@ -1,0 +1,13 @@
+## Day 1 — 2026-12-16
+**Hours worked:** X
+**Shipped today:** Initialized Next.js + TypeScript repo, GitHub Actions CI, PRICING_SOURCES.md, 18-model catalog across 6 providers, deterministic cost engine with 7 unit tests, manual form with localStorage persistence, AI intake (Groq + Gemini fallback, Zod validation, $5/day cap, IP rate limit) with 3 validation tests, Postgres reports, Resend email, dynamic OG cards, and Vercel deployment.
+**Learned:** ...
+**Stuck on:** ...
+**Tomorrow:** Verify live /r/[slug] JSONB rendering, commit GTM/METRICS/UNIT_ECONOMICS docs, run Lighthouse Mobile audit, and conduct Customer Conversation #1.
+
+## Day 2 — 2026-12-17
+**Hours worked:** X
+**Shipped today:** Added GTM.md, UNIT_ECONOMICS.md, and METRICS.md; verified live deployment and shared report rendering.
+**Learned:** ...
+**Stuck on:** ...
+**Tomorrow:** Commit engineering docs, apply any Lighthouse or feedback fixes, and continue customer conversations.
