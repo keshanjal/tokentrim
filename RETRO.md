@@ -1,0 +1,28 @@
+# Retrospective
+
+## 1. The hardest bug you hit, and how you found it
+The hardest bug was a chain failure on the live `/r/[slug]` shareable report route after deploying to Vercel. Initially, `NEXT_PUBLIC_APP_URL` was still set to the placeholder `https://your-app.vercel.app`, so every copied report link redirected to an unrelated third-party login page. After removing that placeholder so `/api/reports` used `req.nextUrl.origin`, the link finally hit my app (`tokentrim-eight.vercel.app/r/141d825245`), but immediately crashed in the browser with `TypeError: Cannot read properties of undefined (reading 'reduce')`.
+
+I suspected a missing SQL row or stripped field first, so I inspected the client stack trace pointing at `ResultsView` calling `lines.reduce(...)`. The query returned a row, which meant `report_json` existed but lacked `.lines`. Checking how `postgres.js` serializes parameters revealed the root cause: passing `JSON.stringify(input.report)` into a `JSONB` column caused Postgres to double-encode the payload as a JSON *string* rather than an object, so `row.report_json` arrived in JavaScript as text instead of a parsed object. Switching writes to `sql.json(...)` and adding a safe `typeof row.report_json === "string" ? JSON.parse(...) : row.report_json` guard fixed both new reports and the already-saved row without wiping the database.
+
+## 2. A decision you reversed during the week
+I initially picked Gemini 2.5 Flash as the sole LLM provider for Plain-English intake because of its free tier and native JSON mode. That decision broke immediately in real testing: Google returned `404` stating `gemini-2.5-flash` was no longer available to new keys, pointing me to `gemini-3.5-flash-lite`. After switching, I hit repeated `503 UNAVAILABLE` demand spikes and a `14.7s` timeout on the fallback model.
+
+I reversed course from a single-provider Gemini setup to a multi-provider fallback chain: Groq (`openai/gpt-oss-120b` → `openai/gpt-oss-20b`) as primary for ~300ms JSON extraction, with Gemini `3.5-flash-lite` as backup. Even then, Groq returned `404` on `llama-3.3-70b-versatile` because it had moved off free self-serve keys, confirming why hardcoding one model string without live fallback is fragile. Putting Groq `gpt-oss` first cut typical parse latency from multi-second timeouts to under a second while keeping the manual form fallback intact if every provider fails.
+
+## 3. How your intake prompt evolved
+An early version of my intake prompt asked the LLM to return structured JSON for workload lines without explicitly mapping legacy or casual model names to my catalog IDs. When testing the sample input *"We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets"*, an early run returned `"modelId": "gpt-4"` and omitted token estimates or failed to flag which numbers were guessed. My Zod validator correctly rejected `"gpt-4"` because it wasn't in `src/data/models.ts`, which triggered the manual fallback instead of populating the form.
+
+I fixed this in two ways: (1) injecting the exact `MODEL_CATALOG_SUMMARY` list of valid `modelId` strings directly into the system prompt, and (2) adding explicit alias rules (e.g., mapping `"GPT-4"` to `gpt-6.2-astra`, `"Sonnet"` to `claude-sonnet-5.5`, `"Haiku"` to `claude-haiku-5.5`). I also required `inferredFields` in the JSON schema so estimated token counts and prefix shares are visually badged for review before any cost calculation runs.
+
+## 4. How you used AI coding tools
+I used Gemini as a pair-programming collaborator to scaffold initial TypeScript types, the deterministic cost-engine structure, Tailwind UI components, API route boilerplate, and Markdown doc drafts. I deliberately did not trust AI with final pricing numbers, CI/deployment verification, or live behavior—every model price was checked against provider docs, every calculation was locked behind deterministic Vitest unit tests, and every bug was reproduced directly in PowerShell, Chrome DevTools, or Vercel logs.
+
+One clear time the AI was wrong and I caught it was during the CI and model-setup phase: the initial starter code pinned `gemini-2.5-flash` (deprecated `404` for new keys) and `llama-3.3-70b-versatile` on Groq (no longer available on my free key), and the first `route.ts` draft used `JSON.stringify` directly inside `postgres.js` for `JSONB`, which broke `/r/[slug]`. It also suggested a `NEXT_PUBLIC_APP_URL` placeholder that broke live share links, and missed that `#save-report` was a dead anchor on the public report page until I clicked it myself.
+
+## 5. Self-rating (1 to 10)
+- **Discipline: 8/10** — I shipped the full MVP, CI pipeline, and live Vercel deployment on Day 1 and fixed real production bugs immediately as I tested.
+- **Code quality: 8/10** — Strict TypeScript, clean separation between AI intake and deterministic math, Zod validation, and 10 passing automated tests keep the codebase readable and safe to change.
+- **Design sense: 7/10** — The interface is clean, responsive, and scannable with clear hierarchy on results, though a final visual pass on mobile spacing and Lighthouse polish will make it even sharper.
+- **Problem-solving: 9/10** — Debugging `cacheComponents` build failures, double-encoded `JSONB`, Tailwind v4 PostCSS setup, `LayoutProps` CI errors, and dual-provider API deprecations took methodical log reading and verification.
+- **Product thinking: 8/10** — Pausing for human review of `"Inferred"` fields, keeping AI out of the cost math, stripping PII on `/r/[slug]`, and turning the public banner into a working acquisition CTA reflect real user and Meterline awareness.
