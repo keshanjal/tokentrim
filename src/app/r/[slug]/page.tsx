@@ -67,7 +67,10 @@ export default async function PublicReportPage({
           </Link>
         </div>
 
-        <ResultsView report={record.report} />
+        <ResultsView report={record.report} 
+          ctaHref="/"
+          ctaLabel="Run Your Own Audit"
+        />
       </div>
     </main>
   );

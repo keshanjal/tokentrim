@@ -19,7 +19,15 @@ function fmtUSD(n: number): string {
   }).format(n);
 }
 
-export function ResultsView({ report }: { report: WorkloadReport }) {
+export function ResultsView({
+  report,
+  ctaHref = "#save-report",
+  ctaLabel = "Book a Meterline Call",
+}: {
+  report: WorkloadReport;
+  ctaHref?: string;
+  ctaLabel?: string;
+}) {
   const { totals, lines, ctaMode } = report;
 
   const leverData = [
@@ -110,11 +118,11 @@ export function ResultsView({ report }: { report: WorkloadReport }) {
             </p>
           </div>
           <a
-            href="#save-report"
+            href={ctaHref}
             className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-emerald-900 hover:bg-emerald-50"
           >
             <PhoneCall className="h-4 w-4" aria-hidden="true" />
-            Book a Meterline Call
+            {ctaLabel}
           </a>
         </div>
       )}
