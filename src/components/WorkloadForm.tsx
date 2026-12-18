@@ -1,5 +1,5 @@
 "use client";
-
+import { CsvUsageImport } from "@/components/CsvUsageImport";
 import { useEffect, useState } from "react";
 import { Plus, Trash2, Sparkles } from "lucide-react";
 import { MODELS } from "@/data/models";
@@ -11,6 +11,7 @@ import {
 } from "@/lib/types";
 
 const STORAGE_KEY = "tokentrim_workload_v1";
+
 
 const PROVIDERS: { id: ProviderId; label: string }[] = [
   { id: "openai", label: "OpenAI" },
@@ -149,6 +150,7 @@ export function WorkloadForm({
   return (
     <section aria-labelledby="workload-heading" className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
+        <CsvUsageImport onImport={(imported) => onChange(imported)} />
         <h2
           id="workload-heading"
           className="text-lg font-semibold text-slate-900"
