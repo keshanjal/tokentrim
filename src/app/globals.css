@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+.dark {
+  --background: #090d16;
+  --foreground: #f1f5f9;
 }
 
 @theme inline {
@@ -12,15 +19,91 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Automatic high-contrast dark surfaces for existing Tailwind utility classes */
+.dark .bg-white {
+  background-color: #111827 !important;
+}
+.dark .bg-slate-50 {
+  background-color: #0f172a !important;
+}
+.dark .border-slate-200,
+.dark .border-slate-300,
+.dark .border-slate-100 {
+  border-color: #334155 !important;
+}
+.dark .text-slate-900 {
+  color: #f8fafc !important;
+}
+.dark .text-slate-700,
+.dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+.dark .bg-emerald-50 {
+  background-color: rgba(6, 78, 59, 0.35) !important;
+}
+.dark .text-emerald-900,
+.dark .text-emerald-800 {
+  color: #a7f3d0 !important;
+}
+.dark .text-emerald-700 {
+  color: #6ee7b7 !important;
+}
+.dark .border-emerald-200 {
+  border-color: #065f46 !important;
+}
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+.dark .recharts-cartesian-axis-tick-value {
+  fill: #cbd5e1 !important;
+}
+
+/* Fix unreadable Save badge pill in dark mode */
+.dark .bg-emerald-100 {
+  background-color: rgba(6, 95, 70, 0.55) !important;
+  color: #a7f3d0 !important;
+}
+
+/* Lift dark cards slightly off the background */
+.dark .bg-slate-900 {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+}
+
+/* Give dark-mode primary buttons clear emerald contrast */
+.dark button.bg-slate-900,
+.dark a.bg-slate-900 {
+  background-color: #059669 !important;
+  color: #ffffff !important;
+  border-color: #10b981 !important;
+}
+.dark button.bg-slate-900:hover,
+.dark a.bg-slate-900:hover {
+  background-color: #10b981 !important;
+}
+
+/* Soften table row dividers in dark mode */
+.dark .divide-slate-100 > * {
+  border-color: #1e293b !important;
+}
+
+/* Keep dark Recharts tooltip readable */
+.dark .recharts-default-tooltip {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
 }

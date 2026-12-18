@@ -1,7 +1,8 @@
 "use client";
-import { CsvUsageImport } from "@/components/CsvUsageImport";
+
 import { useEffect, useState } from "react";
 import { Plus, Trash2, Sparkles } from "lucide-react";
+import { CsvUsageImport } from "@/components/CsvUsageImport";
 import { MODELS } from "@/data/models";
 import {
   ProviderId,
@@ -11,7 +12,6 @@ import {
 } from "@/lib/types";
 
 const STORAGE_KEY = "tokentrim_workload_v1";
-
 
 const PROVIDERS: { id: ProviderId; label: string }[] = [
   { id: "openai", label: "OpenAI" },
@@ -52,6 +52,53 @@ export const DEFAULT_LINES: WorkloadLine[] = [
     batchEligibleShare: 0,
   },
 ];
+
+function NumberField({
+  id,
+  value,
+  min = 0,
+  max,
+  onCommit,
+  className,
+}: {
+  id: string;
+  value: number;
+  min?: number;
+  max?: number;
+  onCommit: (next: number) => void;
+  className?: string;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+
+  return (
+    <input
+      id={id}
+      type="number"
+      min={min}
+      max={max}
+      value={draft ?? String(value)}
+      onFocus={() => setDraft(String(value))}
+      onChange={(e) => {
+        const raw = e.target.value;
+        setDraft(raw);
+        if (raw === "") {
+          onCommit(0);
+          return;
+        }
+        const num = Number(raw);
+        if (!Number.isNaN(num)) {
+          const clamped =
+            max !== undefined
+              ? Math.min(max, Math.max(min, num))
+              : Math.max(min, num);
+          onCommit(clamped);
+        }
+      }}
+      onBlur={() => setDraft(null)}
+      className={className}
+    />
+  );
+}
 
 interface WorkloadFormProps {
   lines: WorkloadLine[];
@@ -149,8 +196,9 @@ export function WorkloadForm({
 
   return (
     <section aria-labelledby="workload-heading" className="space-y-4">
+      <CsvUsageImport onImport={(imported) => onChange(imported)} />
+
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <CsvUsageImport onImport={(imported) => onChange(imported)} />
         <h2
           id="workload-heading"
           className="text-lg font-semibold text-slate-900"
@@ -180,10 +228,7 @@ export function WorkloadForm({
             >
               <div className="mb-4 flex items-center justify-between gap-3">
                 <div className="flex-1">
-                  <label
-                    htmlFor={`label-${line.id}`}
-                    className="sr-only"
-                  >
+                  <label htmlFor={`label-${line.id}`} className="sr-only">
                     Workload name
                   </label>
                   <input
@@ -326,15 +371,13 @@ export function WorkloadForm({
                       show={isInferred(line.id, "requestsPerMonth")}
                     />
                   </label>
-                  <input
+                  <NumberField
                     id={`reqs-${line.id}`}
-                    type="number"
                     min={0}
+                    max={1_000_000_000}
                     value={line.requestsPerMonth}
-                    onChange={(e) =>
-                      updateLine(line.id, {
-                        requestsPerMonth: Math.max(0, Number(e.target.value)),
-                      })
+                    onCommit={(n) =>
+                      updateLine(line.id, { requestsPerMonth: n })
                     }
                     className="mt-1 w-full rounded-md border border-slate-300 px-2.5 py-2 text-sm text-slate-900"
                   />
@@ -350,16 +393,12 @@ export function WorkloadForm({
                       show={isInferred(line.id, "avgInputTokens")}
                     />
                   </label>
-                  <input
+                  <NumberField
                     id={`in-tok-${line.id}`}
-                    type="number"
                     min={0}
+                    max={1_000_000}
                     value={line.avgInputTokens}
-                    onChange={(e) =>
-                      updateLine(line.id, {
-                        avgInputTokens: Math.max(0, Number(e.target.value)),
-                      })
-                    }
+                    onCommit={(n) => updateLine(line.id, { avgInputTokens: n })}
                     className="mt-1 w-full rounded-md border border-slate-300 px-2.5 py-2 text-sm text-slate-900"
                   />
                 </div>
@@ -374,15 +413,13 @@ export function WorkloadForm({
                       show={isInferred(line.id, "avgOutputTokens")}
                     />
                   </label>
-                  <input
+                  <NumberField
                     id={`out-tok-${line.id}`}
-                    type="number"
                     min={0}
+                    max={2_000_000}
                     value={line.avgOutputTokens}
-                    onChange={(e) =>
-                      updateLine(line.id, {
-                        avgOutputTokens: Math.max(0, Number(e.target.value)),
-                      })
+                    onCommit={(n) =>
+                      updateLine(line.id, { avgOutputTokens: n })
                     }
                     className="mt-1 w-full rounded-md border border-slate-300 px-2.5 py-2 text-sm text-slate-900"
                   />
@@ -399,18 +436,13 @@ export function WorkloadForm({
                         show={isInferred(line.id, "repeatedPrefixShare")}
                       />
                     </label>
-                    <input
+                    <NumberField
                       id={`cache-${line.id}`}
-                      type="number"
                       min={0}
                       max={100}
                       value={Math.round(line.repeatedPrefixShare * 100)}
-                      onChange={(e) =>
-                        updateLine(line.id, {
-                          repeatedPrefixShare:
-                            Math.min(100, Math.max(0, Number(e.target.value))) /
-                            100,
-                        })
+                      onCommit={(n) =>
+                        updateLine(line.id, { repeatedPrefixShare: n / 100 })
                       }
                       className="mt-1 w-full rounded-md border border-slate-300 px-2.5 py-2 text-sm text-slate-900"
                     />
@@ -425,18 +457,13 @@ export function WorkloadForm({
                         show={isInferred(line.id, "batchEligibleShare")}
                       />
                     </label>
-                    <input
+                    <NumberField
                       id={`batch-${line.id}`}
-                      type="number"
                       min={0}
                       max={100}
                       value={Math.round(line.batchEligibleShare * 100)}
-                      onChange={(e) =>
-                        updateLine(line.id, {
-                          batchEligibleShare:
-                            Math.min(100, Math.max(0, Number(e.target.value))) /
-                            100,
-                        })
+                      onCommit={(n) =>
+                        updateLine(line.id, { batchEligibleShare: n / 100 })
                       }
                       className="mt-1 w-full rounded-md border border-slate-300 px-2.5 py-2 text-sm text-slate-900"
                     />

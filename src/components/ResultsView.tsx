@@ -12,10 +12,20 @@ import { ArrowRight, CheckCircle2, PhoneCall } from "lucide-react";
 import { WorkloadReport } from "@/lib/types";
 
 function fmtUSD(n: number): string {
+  if (!Number.isFinite(n)) return "$0";
+  if (Math.abs(n) >= 1_000_000) {
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      notation: "compact",
+      maximumFractionDigits: 2,
+    }).format(n);
+  }
+
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    maximumFractionDigits: n >= 100 ? 0 : 2,
+    maximumFractionDigits: Math.abs(n) >= 100 ? 0 : 2,
   }).format(n);
 }
 
@@ -71,35 +81,35 @@ export function ResultsView({
 
       {/* Headline Metrics */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-5">
           <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
             Current Monthly Spend
           </p>
-          <p className="mt-1 text-3xl font-bold text-slate-900">
+          <p className="mt-1 break-words text-3xl font-bold text-slate-900">
             {fmtUSD(totals.currentMonthlySpend)}
           </p>
         </div>
 
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-5">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-emerald-200 bg-emerald-50 p-5">
           <p className="text-xs font-medium uppercase tracking-wide text-emerald-800">
             Optimized Monthly Spend
           </p>
-          <p className="mt-1 text-3xl font-bold text-emerald-900">
+          <p className="mt-1 break-words text-3xl font-bold text-emerald-900">
             {fmtUSD(totals.optimizedListMonthlySpend)}
           </p>
-          <p className="mt-1 text-xs text-emerald-700">
+          <p className="mt-1 break-words text-xs text-emerald-700">
             {fmtUSD(totals.meterlineMonthlySpend)}/mo with Meterline (20% off)
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-900 bg-slate-900 p-5 text-white">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-slate-900 bg-slate-900 p-5 text-white">
           <p className="text-xs font-medium uppercase tracking-wide text-slate-300">
             Potential Annual Savings
           </p>
-          <p className="mt-1 text-3xl font-bold">
+          <p className="mt-1 break-words text-3xl font-bold">
             {fmtUSD(totals.annualWithMeterlineSavings)}
           </p>
-          <p className="mt-1 text-xs text-slate-300">
+          <p className="mt-1 break-words text-xs text-slate-300">
             {fmtUSD(totals.annualListSavings)}/yr before Meterline discount
           </p>
         </div>
@@ -108,13 +118,15 @@ export function ResultsView({
       {/* Conditional CTA Banner */}
       {ctaMode === "meterline_high_savings" && (
         <div className="flex flex-col justify-between gap-4 rounded-xl border border-emerald-700 bg-emerald-900 p-5 text-white sm:flex-row sm:items-center">
-          <div>
-            <h3 className="text-base font-semibold">
-              High-Impact Workload: Save {fmtUSD(totals.monthlyWithMeterlineSavings)}/mo
+          <div className="min-w-0">
+            <h3 className="break-words text-base font-semibold">
+              High-Impact Workload: Save{" "}
+              {fmtUSD(totals.monthlyWithMeterlineSavings)}/mo
             </h3>
             <p className="mt-1 text-sm text-emerald-100">
-              Teams spending at your scale use Meterline&apos;s routing gateway and
-              20% committed-use capacity to lock in these savings automatically.
+              Teams spending at your scale use Meterline&apos;s routing gateway
+              and 20% committed-use capacity to lock in these savings
+              automatically.
             </p>
           </div>
           <a
@@ -122,10 +134,10 @@ export function ResultsView({
             className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-emerald-900 hover:bg-emerald-50"
           >
             {ctaHref === "#save-report" ? (
-  <PhoneCall className="h-4 w-4" aria-hidden="true" />
-) : (
-  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-)}
+              <PhoneCall className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            )}
             {ctaLabel}
           </a>
         </div>
@@ -142,8 +154,9 @@ export function ResultsView({
               Your stack is already lean (under $50/mo potential savings)
             </h3>
             <p className="mt-1 text-sm text-slate-600">
-              We won&apos;t invent fake savings. Enter your email below if you&apos;d like
-              us to alert you when providers drop prices for your models.
+              We won&apos;t invent fake savings. Enter your email below if
+              you&apos;d like us to alert you when providers drop prices for
+              your models.
             </p>
           </div>
         </div>
@@ -156,9 +169,13 @@ export function ResultsView({
         </h3>
         <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={leverData}>
+            <BarChart data={leverData} margin={{ left: 8, right: 8 }}>
               <XAxis dataKey="name" tick={{ fontSize: 12 }} />
-              <YAxis tick={{ fontSize: 12 }} tickFormatter={(v) => `$${v}`} />
+              <YAxis
+                tick={{ fontSize: 12 }}
+                width={72}
+                tickFormatter={(v) => fmtUSD(Number(v))}
+              />
               <Tooltip formatter={(value) => fmtUSD(Number(value))} />
               <Bar dataKey="savings" fill="#047857" radius={[6, 6, 0, 0]} />
             </BarChart>
@@ -174,13 +191,14 @@ export function ResultsView({
             className="rounded-xl border border-slate-200 bg-white p-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <div>
-                <h3 className="text-base font-semibold text-slate-900">
+              <div className="min-w-0">
+                <h3 className="break-words text-base font-semibold text-slate-900">
                   {line.label}
                 </h3>
                 <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-sm text-slate-600">
                   <span>
-                    {line.currentModel.name} ({fmtUSD(line.baselineMonthlyCost)}/mo)
+                    {line.currentModel.name} ({fmtUSD(line.baselineMonthlyCost)}
+                    /mo)
                   </span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="font-semibold text-emerald-700">

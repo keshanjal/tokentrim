@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ResultsView } from "@/components/ResultsView";
 import { getPublicReportBySlug } from "@/lib/db";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 // export const dynamic = "force-dynamic";
 
@@ -59,12 +60,15 @@ export default async function PublicReportPage({
               Shared LLM Cost Report
             </h1>
           </div>
-          <Link
-            href="/"
-            className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
-          >
-            Audit Your Own Stack
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/"
+              className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+            >
+              Audit Your Own Stack
+            </Link>
+             <ThemeToggle />
+          </div>
         </div>
 
         <ResultsView report={record.report} 
