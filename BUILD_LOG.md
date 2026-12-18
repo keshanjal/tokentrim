@@ -11,3 +11,10 @@
 **Learned:** ...
 **Stuck on:** ...
 **Tomorrow:** Commit engineering docs, apply any Lighthouse or feedback fixes, and continue customer conversations.
+
+## Day 3 — 2026-12-18
+- Added `MODEL_TIERS.md` documenting all 18 cataloged models across 6 providers with verified Dec 2026 pricing, quality tier rules, and trade-offs.
+- Added `TESTS.md` covering the 10 Vitest unit tests (7 deterministic cost engine tests including the anti-double-counting invariant + 3 Zod intake validation tests).
+- Updated and committed `ARCHITECTURE.md` to reflect the live Groq (`openai/gpt-oss-120b` → `openai/gpt-oss-20b`) → Gemini (`gemini-3.5-flash-lite`) fallback pipeline, Upstash Redis rate limiting, and `sql.json()` Postgres JSONB handling.
+- Added `*.tsbuildinfo` to `.gitignore` to keep build caches out of version control.
+- Verified `next-env.d.ts` remains tracked as an auto-generated Next.js file.
