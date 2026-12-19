@@ -274,6 +274,9 @@ export function CsvUsageImport({ onImport }: CsvUsageImportProps) {
             Upload an OpenAI or Anthropic usage export CSV to auto-fill your
             workload locally. Files never leave your browser.
           </p>
+          <p className="mt-1 font-mono text-[11px] text-slate-500">
+  Columns: model, requests, input_tokens, output_tokens, task_type
+</p>
         </div>
 
         <div className="flex items-center gap-2">
