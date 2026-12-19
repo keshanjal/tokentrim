@@ -10,7 +10,7 @@ export function ThemeToggle() {
 
   useEffect(() => {
     const saved = localStorage.getItem(THEME_KEY);
-    const shouldBeDark = saved === "dark";
+    const shouldBeDark = saved === "light" ? false : saved === "dark" ? true : window.matchMedia("(prefers-color-scheme: dark)").matches;
     document.documentElement.classList.toggle("dark", shouldBeDark);
     queueMicrotask(() => setDark(shouldBeDark));
   }, []);

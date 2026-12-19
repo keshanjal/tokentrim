@@ -185,6 +185,44 @@ export function ResultsView({
         </div>
       </div>
 
+     <details className="rounded-xl border border-slate-200 bg-white px-5 py-3.5 text-sm">
+        <summary className="cursor-pointer font-semibold text-slate-900">
+          How these savings are calculated (order &amp; assumptions)
+        </summary>
+        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-xs text-slate-600">
+          <li>
+            <strong className="text-slate-900">Sequential compounding:</strong>{" "}
+            Levers run in strict order —{" "}
+            <strong>
+              Downgrade → Prompt Caching → Batch 24h → Smart Routing → Meterline
+              20%
+            </strong>{" "}
+            — each applied only to the remaining balance so savings never
+            double-count.
+          </li>
+          <li>
+            <strong className="text-slate-900">Prompt caching:</strong> Computed
+            only on the recommended target model&apos;s published cache-read
+            rate assuming a <strong>90% cache hit rate</strong> (10% cache
+            writes). Models without published cache pricing receive $0.
+          </li>
+          <li>
+            <strong className="text-slate-900">Smart routing:</strong> Assumes{" "}
+            <strong>30% of remaining synchronous (non-batch) traffic</strong>{" "}
+            for Chat, RAG/Q&amp;A, and Classification/Extraction can route to
+            the cheapest smallest-tier model when the target model isn&apos;t
+            already smallest-tier.
+          </li>
+          <li>
+            <strong className="text-slate-900">Model pricing &amp; Meterline 20%:</strong>{" "}
+            Uses official per-1M-token rates verified on 2026-12-16 (
+            <code>PRICING_SOURCES.md</code>), with Meterline&apos;s flat{" "}
+            <strong>20% committed-use discount</strong> applied last on the
+            optimized list bill.
+          </li>
+        </ul>
+      </details>
+
       {/* Per-Line Breakdown & Top 3 Options */}
       <div className="space-y-4">
         {lines.map((line) => (
