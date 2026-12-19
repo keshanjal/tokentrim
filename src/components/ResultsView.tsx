@@ -78,7 +78,9 @@ export function ResultsView({
       <h2 id="results-heading" className="text-xl font-bold text-slate-900">
         Your LLM Cost Breakdown
       </h2>
-
+      <p className="text-xs font-medium text-emerald-700">
+          100% deterministic math — no LLM touched these calculations.
+      </p>
       {/* Headline Metrics */}
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white p-5">
@@ -213,7 +215,18 @@ export function ResultsView({
             </div>
 
             <p className="mt-3 text-sm text-slate-700">{line.reason}</p>
-
+{["groq", "deepseek", "mistral"].includes(
+              line.currentModel.provider
+            ) && (
+              <p className="mt-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+                <span className="font-semibold text-slate-900">
+                  Same-model hosting tip:
+                </span>{" "}
+                Before changing weights, compare alternate inference hosts
+                (e.g., DeepInfra) serving the exact same open-weight model for
+                potential extra savings.
+              </p>
+            )}
             <div className="mt-4 overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>

@@ -23,3 +23,8 @@
 - Added `LANDING_COPY.md` (hero headline ≤ 10 words, subheadline ≤ 25 words, labeled sample social proof, 5 FAQs including data storage and accuracy).
 - Added `PROMPTS.md` documenting the Groq → Gemini plain-English extraction prompt, Zod validation gate, and manual fallback guardrails.
 - [Optional: note ResultsView icon tweak or any UI polish shipped today.]
+
+
+- Incorporated real LinkedIn feedback from **Ryan Morrison** (Poldertech | OpenPlanet AI):
+  - Added an explicit trust line under the Results heading: *"100% deterministic math — no LLM touched these calculations."*
+  - Added a **Same-model hosting tip** callout on open-weight lines (`groq`, `deepseek`, `mistral`) pointing users to compare alternate hosts (e.g., DeepInfra) before changing model weights.
