@@ -6,10 +6,16 @@ TokenTrim is a free, no-login LLM API cost optimizer built for founders, CTOs, a
 **Repository:** https://github.com/keshanjal/tokentrim
 
 ## Screenshots & Demo Video
-- **Demo Video:** [ADD LOOM / YOUTUBE LINK HERE]
-- [./screenshots/01-intake.png]
-- [./screenshots/02-results.png]
-- [./screenshots/03-public-report.png]
+- **Demo Video:** [Watch the walkthrough on Loom](https://www.loom.com/share/a13e78b8e9dd417b971362e1756cd4e4)
+
+### 1. Plain-English AI Intake & Workload Form
+[./screenshots/01-intake.png]
+
+### 2. Cost Breakdown, Lever Chart & Top-3 Alternatives
+[./screenshots/02-result.png]
+
+### 3. Shareable Public Report (PII Stripped)
+[./screenshots/03-shared-report.png]
 
 ## Features
 - **6 Providers, 18 Models:** Flagship, mid-tier, and smallest models across OpenAI, Anthropic, Google (Gemini), Mistral, DeepSeek, and Groq (hosted open-weight).
