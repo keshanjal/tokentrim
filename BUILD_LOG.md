@@ -18,3 +18,8 @@
 - Updated and committed `ARCHITECTURE.md` to reflect the live Groq (`openai/gpt-oss-120b` → `openai/gpt-oss-20b`) → Gemini (`gemini-3.5-flash-lite`) fallback pipeline, Upstash Redis rate limiting, and `sql.json()` Postgres JSONB handling.
 - Added `*.tsbuildinfo` to `.gitignore` to keep build caches out of version control.
 - Verified `next-env.d.ts` remains tracked as an auto-generated Next.js file.
+
+## Day 4 — 2026-12-19
+- Added `LANDING_COPY.md` (hero headline ≤ 10 words, subheadline ≤ 25 words, labeled sample social proof, 5 FAQs including data storage and accuracy).
+- Added `PROMPTS.md` documenting the Groq → Gemini plain-English extraction prompt, Zod validation gate, and manual fallback guardrails.
+- [Optional: note ResultsView icon tweak or any UI polish shipped today.]
