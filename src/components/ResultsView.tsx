@@ -215,9 +215,9 @@ export function ResultsView({
             </div>
 
             <p className="mt-3 text-sm text-slate-700">{line.reason}</p>
-{["groq", "deepseek", "mistral"].includes(
-              line.currentModel.provider
-            ) && (
+{["groq", "deepseek", "mistral"].some(
+  (p) => p === line.currentModel.provider || p === line.recommendedModel.provider
+) && (
               <p className="mt-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
                 <span className="font-semibold text-slate-900">
                   Same-model hosting tip:

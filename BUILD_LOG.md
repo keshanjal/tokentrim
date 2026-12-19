@@ -27,4 +27,4 @@
 
 - Incorporated real LinkedIn feedback from **Ryan Morrison** (Poldertech | OpenPlanet AI):
   - Added an explicit trust line under the Results heading: *"100% deterministic math — no LLM touched these calculations."*
-  - Added a **Same-model hosting tip** callout on open-weight lines (`groq`, `deepseek`, `mistral`) pointing users to compare alternate hosts (e.g., DeepInfra) before changing model weights.
+  - Added a **Same-model hosting tip** callout on lines where the current or recommended model is open-weight (`groq`, `deepseek`, `mistral`), encouraging users to compare alternate inference hosts (e.g., DeepInfra) serving the same weights for potential extra savings.
