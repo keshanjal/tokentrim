@@ -1,30 +1,42 @@
+# Build Log — TokenTrim
+
 ## Day 1 — 2026-12-16
-**Hours worked:** X
-**Shipped today:** Initialized Next.js + TypeScript repo, GitHub Actions CI, PRICING_SOURCES.md, 18-model catalog across 6 providers, deterministic cost engine with 7 unit tests, manual form with localStorage persistence, AI intake (Groq + Gemini fallback, Zod validation, $5/day cap, IP rate limit) with 3 validation tests, Postgres reports, Resend email, dynamic OG cards, and Vercel deployment.
-**Learned:** ...
-**Stuck on:** ...
-**Tomorrow:** Verify live /r/[slug] JSONB rendering, commit GTM/METRICS/UNIT_ECONOMICS docs, run Lighthouse Mobile audit, and conduct Customer Conversation #1.
+- **Shipped:** Initialized Next.js 16 + TypeScript repo, GitHub Actions CI (`.github/workflows/ci.yml`), `PRICING_SOURCES.md` (18 models across 6 providers verified from official pricing pages), deterministic 5-lever cost engine (`src/lib/cost-engine.ts`) with 7 unit tests including the zero-double-counting invariant, manual multi-line form with `localStorage` persistence, plain-English AI intake with Zod validation + 3 validation tests, Supabase Postgres storage, Resend transactional email, dynamic `/api/og` cards, and initial Vercel deployment.
+- **Bugs fixed & learned:**
+  - Resolved `vitest` peer conflict by upgrading `@types/node` to `^22`.
+  - Removed an accidental parent-directory `.git` repo and force-pushed a clean `tokentrim` root to GitHub.
+  - Removed incompatible `cacheComponents` / `dynamic` exports that broke Vercel builds, then restored Tailwind CSS v4 styling via `@tailwindcss/postcss` and `postcss.config.mjs`.
+  - Replaced Next.js `LayoutProps<"/">` with `Readonly<{ children: React.ReactNode }>` in `src/app/layout.tsx` so GitHub Actions `tsc --noEmit` passes green.
+- **Next:** Verify live `/r/[slug]` JSONB rendering, stabilize AI intake fallback, and commit GTM/unit-economics/metrics docs.
 
 ## Day 2 — 2026-12-17
-**Hours worked:** X
-**Shipped today:** Added GTM.md, UNIT_ECONOMICS.md, and METRICS.md; verified live deployment and shared report rendering.
-**Learned:** ...
-**Stuck on:** ...
-**Tomorrow:** Commit engineering docs, apply any Lighthouse or feedback fixes, and continue customer conversations.
+- **Shipped:** Committed `GTM.md`, `UNIT_ECONOMICS.md`, `METRICS.md`, `RETRO.md`, and `README.md`. Configured Upstash Redis (`Eviction OFF`, `10 req/hr` per IP, hard `$5/day` global cap) and verified live end-to-end report saving + email delivery.
+- **Bugs fixed & learned:**
+  - Fixed `/api/parse-workload` `404`/`503` provider failures by switching to a multi-model fallback chain: Groq (`openai/gpt-oss-120b` → `openai/gpt-oss-20b`, 10s timeout) → Gemini (`gemini-3.5-flash-lite`, 15s timeout).
+  - Fixed placeholder `your-app.vercel.app` share URLs by removing the stale `NEXT_PUBLIC_APP_URL` env var on Vercel so `/api/reports` resolves `req.nextUrl.origin` dynamically.
+  - Fixed `/r/[slug]` `.reduce()` crash caused by double-encoded `postgres.js` JSONB strings by using `sql.json(...)` on insert and a `typeof === "string"` parse guard on read.
+  - Routed the public `/r/[slug]` high-savings CTA to `/` (`"Run Your Own Audit"`) instead of the missing `#save-report` anchor.
+- **Next:** Add task-type `MODEL_TIERS.md`, `TESTS.md`, and `ARCHITECTURE.md`, plus client-side CSV usage import.
 
 ## Day 3 — 2026-12-18
-- Added `MODEL_TIERS.md` documenting all 18 cataloged models across 6 providers with verified Dec 2026 pricing, quality tier rules, and trade-offs.
-- Added `TESTS.md` covering the 10 Vitest unit tests (7 deterministic cost engine tests including the anti-double-counting invariant + 3 Zod intake validation tests).
-- Updated and committed `ARCHITECTURE.md` to reflect the live Groq (`openai/gpt-oss-120b` → `openai/gpt-oss-20b`) → Gemini (`gemini-3.5-flash-lite`) fallback pipeline, Upstash Redis rate limiting, and `sql.json()` Postgres JSONB handling.
-- Added `*.tsbuildinfo` to `.gitignore` to keep build caches out of version control.
-- Verified `next-env.d.ts` remains tracked as an auto-generated Next.js file.
+- **Shipped:**
+  - Added `MODEL_TIERS.md` grouping all 18 models into quality tiers across all 6 task types, backed by official provider documentation and public leaderboards (`Arena AI`, `Artificial Analysis`).
+  - Added `TESTS.md` documenting all 10 Vitest unit tests and updated `ARCHITECTURE.md` with the high-level flow and live Groq → Gemini fallback.
+  - Built client-side 6-provider usage CSV importer (`src/components/CsvUsageImport.tsx`) with built-in Sample CSV download (files never leave the browser).
+  - Added persistent Dark/Light mode toggle (`src/components/ThemeToggle.tsx`) across both `/` and `/r/[slug]`.
+  - Added `*.tsbuildinfo` to `.gitignore` while keeping auto-generated `next-env.d.ts`.
+- **Bugs fixed & learned:**
+  - Fixed React controlled `<input type="number">` leading-zero (`023`) annoyance via a local draft `NumberField` wrapper that commits cleanly and snaps empty fields back to `0` on blur.
+  - Fixed 16-digit stress-test inputs overflowing KPI cards and Recharts axes by adding compact currency formatting (`Intl.NumberFormat` `notation: "compact"` for `>= $1M`), `min-w-0 overflow-hidden`, and realistic input upper bounds.
+- **Next:** Record demo video, add README screenshots, run Lighthouse Mobile audit, and gather real user feedback.
 
 ## Day 4 — 2026-12-19
-- Added `LANDING_COPY.md` (hero headline ≤ 10 words, subheadline ≤ 25 words, labeled sample social proof, 5 FAQs including data storage and accuracy).
-- Added `PROMPTS.md` documenting the Groq → Gemini plain-English extraction prompt, Zod validation gate, and manual fallback guardrails.
-- [Optional: note ResultsView icon tweak or any UI polish shipped today.]
-
-
-- Incorporated real LinkedIn feedback from **Ryan Morrison** (Poldertech | OpenPlanet AI):
-  - Added an explicit trust line under the Results heading: *"100% deterministic math — no LLM touched these calculations."*
-  - Added a **Same-model hosting tip** callout on lines where the current or recommended model is open-weight (`groq`, `deepseek`, `mistral`), encouraging users to compare alternate inference hosts (e.g., DeepInfra) serving the same weights for potential extra savings.
+- **Shipped:**
+  - Recorded and linked Loom demo walkthrough and embedded 3 product screenshots (`01-intake.png`, `02-result.png`, `03-shared-report.png`) in `README.md`.
+  - Incorporated real LinkedIn feedback from **Ryan Morrison** (Poldertech | OpenPlanet AI): added *"100% deterministic math — no LLM touched these calculations."* under the Results heading and a **Same-model hosting tip** callout on lines where the current or recommended model is open-weight (`groq`, `deepseek`, `mistral`) pointing users to compare alternate inference hosts (e.g., DeepInfra).
+  - Incorporated real feedback from **Conversation 1**: added an inline CSV column format hint (`model, requests, input_tokens, output_tokens, task_type`) in `src/components/CsvUsageImport.tsx` and an expandable *"How these savings are calculated (order & assumptions)"* panel in `src/components/ResultsView.tsx` documenting the sequential lever order, 90% cache hit rate, 30% synchronous smart-routing split, and 20% Meterline discount.
+  - Added UI/UX polish (ambient top glow, tabular KPI numbers, subtle card elevation, hero pill badge, 3-step flow strip, and explicit `color-scheme` CSS for dark-mode native controls).
+  - Verified **Lighthouse Mobile** on `https://tokentrim-eight.vercel.app/`:
+    - **PageSpeed Insights (Mobile):** Performance **100**, Accessibility **100**, Best Practices **100**, SEO **100**, Agentic Browsing **2/2**.
+    - **Chrome DevTools Lighthouse (Mobile, with browser extensions enabled):** Performance **87**, Accessibility **100**, Best Practices **100**, SEO **80**.
+- **Next:** Complete remaining real customer conversations in `CUSTOMER_CONVERSATIONS.md`, add `DEVLOG.md`, push Day 5 commit (hitting ≥ 5 distinct commit dates), verify green CI + all 14 root `.md` files, and submit.
