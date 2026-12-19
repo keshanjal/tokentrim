@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles, AlertTriangle, Info, Lightbulb, ArrowDown} from "lucide-react";
+import { AlertTriangle, ArrowDown } from "lucide-react";
 import { MAX_INTAKE_CHARS } from "@/lib/intake-schema";
 import { WorkloadLine } from "@/lib/types";
 
@@ -98,22 +98,29 @@ export function PlainEnglishIntake({ onExtracted }: PlainEnglishIntakeProps) {
   };
 
   return (
-    <section
-      aria-labelledby="intake-heading"
-      className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-    >
-      <h2
-        id="intake-heading"
-        className="flex items-center gap-2 text-base font-semibold text-slate-900"
-      >
-        <Sparkles className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-        Describe Your Workload in Plain English (Optional)
-      </h2>
-
-      <p className="mt-1 text-xs text-slate-600">
+    <div className="p-6 sm:p-7">
+      <p className="text-xs text-slate-600">
         AI extracts structured fields for you to review—cost calculations remain
         100% deterministic.
       </p>
+
+      {/* Inline Quick Examples */}
+      <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+        <span className="text-slate-500">Try an example:</span>
+        {QUICK_EXAMPLES.map((ex) => (
+          <button
+            key={ex.label}
+            type="button"
+            onClick={() => {
+              setText(ex.prompt);
+              setNotice(null);
+            }}
+            className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 font-medium text-slate-700 transition hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-800"
+          >
+            {ex.label}
+          </button>
+        ))}
+      </div>
 
       <label htmlFor="plain-english-input" className="sr-only">
         Describe your LLM workload
@@ -125,66 +132,20 @@ export function PlainEnglishIntake({ onExtracted }: PlainEnglishIntakeProps) {
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder={SAMPLE_TEXT}
-        className="mt-3 w-full rounded-lg border border-slate-300 p-3 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
+        className="mt-3.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm leading-relaxed text-slate-900 focus:border-emerald-600 focus:outline-none"
       />
 
-      <p className="mt-2 flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
-        <Info
-          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700"
-          aria-hidden="true"
-        />
+      {/* Quiet 1-line Tip + character count */}
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
         <span>
-          <strong className="text-slate-900">Tip:</strong> Just mention your
-          model, rough monthly requests, and task type — anything you skip will
-          be estimated and marked{" "}
-          <strong className="text-slate-900">Inferred</strong> for review.
+          <strong className="font-medium text-slate-700">Tip:</strong> Mention
+          model, rough monthly requests, and task — anything skipped is
+          estimated &amp; marked{" "}
+          <strong className="font-medium text-slate-700">Inferred</strong>.
         </span>
-      </p>
-
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <span className="text-xs text-slate-500">
-          {text.length}/{MAX_INTAKE_CHARS} characters
+        <span className="shrink-0 tabular-nums text-slate-400">
+          {text.length} / {MAX_INTAKE_CHARS}
         </span>
-        <div className="flex items-center gap-3">
-          <a
-            href="#workload-heading"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
-          >
-            Enter Manually
-            <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-          </a>
-          <button
-            type="button"
-            disabled={loading || text.trim().length < 10}
-            onClick={handleParse}
-            className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800 disabled:opacity-50"
-          >
-            {loading ? "Extracting..." : "Extract Fields"}
-          </button>
-        </div>
-      </div>
-
-      <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2">
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-900">
-          <Lightbulb
-            className="h-3.5 w-3.5 shrink-0 text-emerald-700"
-            aria-hidden="true"
-          />
-          Quick Examples:
-        </span>
-        {QUICK_EXAMPLES.map((ex) => (
-          <button
-            key={ex.label}
-            type="button"
-            onClick={() => {
-              setText(ex.prompt);
-              setNotice(null);
-            }}
-            className="rounded-full border border-emerald-200 bg-white px-2.5 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-100"
-          >
-            {ex.label}
-          </button>
-        ))}
       </div>
 
       {notice && (
@@ -199,6 +160,25 @@ export function PlainEnglishIntake({ onExtracted }: PlainEnglishIntakeProps) {
           <span>{notice}</span>
         </div>
       )}
-    </section>
+
+      {/* Clean Footer */}
+      <div className="mt-5 flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+        <a
+          href="#workload-heading"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-transparent px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800"
+        >
+          Enter Manually
+          <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+        </a>
+        <button
+          type="button"
+          disabled={loading || text.trim().length < 10}
+          onClick={handleParse}
+          className="rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:opacity-50"
+        >
+          {loading ? "Extracting..." : "Extract Fields"}
+        </button>
+      </div>
+    </div>
   );
 }

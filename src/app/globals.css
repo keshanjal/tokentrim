@@ -152,3 +152,8 @@ button:active:not(:disabled) {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35),
     0 8px 24px rgba(0, 0, 0, 0.25);
 }
+
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover {
+  background-color: rgba(148, 163, 184, 0.12) !important;
+}
