@@ -8,6 +8,7 @@ import { DEFAULT_LINES, WorkloadForm } from "@/components/WorkloadForm";
 import { analyzeWorkload } from "@/lib/cost-engine";
 import { WorkloadLine, WorkloadReport } from "@/lib/types";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { CsvUsageImport } from "@/components/CsvUsageImport";
 
 export default function HomePage() {
   const [lines, setLines] = useState<WorkloadLine[]>(DEFAULT_LINES);
@@ -72,6 +73,14 @@ export default function HomePage() {
           onExtracted={(extracted, inferred) => {
             setLines(extracted);
             setInferredFields(inferred);
+            setReport(null);
+          }}
+        />
+
+        <CsvUsageImport
+          onImport={(imported) => {
+            setLines(imported);
+            setInferredFields({});
             setReport(null);
           }}
         />

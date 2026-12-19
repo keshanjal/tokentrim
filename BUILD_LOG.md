@@ -40,3 +40,14 @@
     - **PageSpeed Insights (Mobile):** Performance **100**, Accessibility **100**, Best Practices **100**, SEO **100**, Agentic Browsing **2/2**.
     - **Chrome DevTools Lighthouse (Mobile, with browser extensions enabled):** Performance **87**, Accessibility **100**, Best Practices **100**, SEO **80**.
 - **Next:** Complete remaining real customer conversations in `CUSTOMER_CONVERSATIONS.md`, add `DEVLOG.md`, push Day 5 commit (hitting ≥ 5 distinct commit dates), verify green CI + all 14 root `.md` files, and submit.
+
+
+## Day 5 — 2026-12-20
+- **Shipped:**
+  - Completed all 3 real user discovery conversations in `CUSTOMER_CONVERSATIONS.md` (alongside Ryan Morrison's LinkedIn feedback) and added `USER_INTERVIEWS.md` pointing to `CUSTOMER_CONVERSATIONS.md`.
+  - Shipped final feedback-driven UI/UX upgrades across the full funnel:
+    - `PlainEnglishIntake.tsx`: Added 3 clickable **Quick Examples** pills (OpenAI, Claude, Gemini), styled Tip callout, and secondary **Enter Manually** button.
+    - `CsvUsageImport.tsx`: Upgraded card styling with mint spreadsheet icon badge, inline expected column hint, and expandable **View sample file →** inline preview.
+    - `WorkloadForm.tsx`: Upgraded to numbered mint header bars, subtle left emerald accent, inline field icons, and contextual `"Inferred"` fields banner.
+    - `ResultsView.tsx` & `/r/[slug]/page.tsx`: Added `-X%` savings pill, verified deterministic trust badge, Recharts axis/grid polish, 2×2 expandable calculation order & assumptions accordion, blank-label fallback (`Workload #N`), and matching card header on `/r/[slug]`.
+- **Verified:** Passed `npm run lint`, `npm run typecheck`, and `npm test` (10/10 Vitest tests), confirmed green GitHub Actions CI on `main`, confirmed all required root Markdown files exist, and verified ≥ 5 distinct calendar commit dates (`2026-12-16` to `2026-12-20`).

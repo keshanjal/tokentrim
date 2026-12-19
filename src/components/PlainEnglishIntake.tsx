@@ -1,12 +1,30 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles, AlertTriangle } from "lucide-react";
+import { Sparkles, AlertTriangle, Info, Lightbulb, ArrowDown} from "lucide-react";
 import { MAX_INTAKE_CHARS } from "@/lib/intake-schema";
 import { WorkloadLine } from "@/lib/types";
 
 const SAMPLE_TEXT =
-  "We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets.";
+  "We run a support bot on GPT-6.2 Astra, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets.";
+
+const QUICK_EXAMPLES = [
+  {
+    label: "Support chatbot (OpenAI)",
+    prompt:
+      "We run a customer support chatbot using GPT-6.2 Astra, handling approximately 40,000 conversations per month, with an average of 1,500 input tokens and 300 output tokens per conversation.",
+  },
+  {
+    label: "Content generation (Claude)",
+    prompt:
+      "We use Claude Sonnet 5.5 for content generation, handling approximately 10,000 requests per month, with an average of 2,000 input tokens and 800 output tokens per request.",
+  },
+  {
+    label: "Code assistant (Gemini)",
+    prompt:
+      "We use Gemini 4 Hydrogen as a code assistant, handling approximately 15,000 requests per month, with an average of 3,000 input tokens and 1,000 output tokens per request.",
+  },
+];
 
 interface ExtractedLinePayload extends Omit<WorkloadLine, "id"> {
   inferredFields: string[];
@@ -84,22 +102,13 @@ export function PlainEnglishIntake({ onExtracted }: PlainEnglishIntakeProps) {
       aria-labelledby="intake-heading"
       className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2
-          id="intake-heading"
-          className="flex items-center gap-2 text-base font-semibold text-slate-900"
-        >
-          <Sparkles className="h-4 w-4 text-emerald-700" aria-hidden="true" />
-          Describe Your Workload in Plain English (Optional)
-        </h2>
-        <button
-          type="button"
-          onClick={() => setText(SAMPLE_TEXT)}
-          className="text-xs font-medium text-emerald-700 hover:underline"
-        >
-          Try example
-        </button>
-      </div>
+      <h2
+        id="intake-heading"
+        className="flex items-center gap-2 text-base font-semibold text-slate-900"
+      >
+        <Sparkles className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+        Describe Your Workload in Plain English (Optional)
+      </h2>
 
       <p className="mt-1 text-xs text-slate-600">
         AI extracts structured fields for you to review—cost calculations remain
@@ -119,16 +128,30 @@ export function PlainEnglishIntake({ onExtracted }: PlainEnglishIntakeProps) {
         className="mt-3 w-full rounded-lg border border-slate-300 p-3 text-sm text-slate-900 focus:border-emerald-600 focus:outline-none"
       />
 
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+      <p className="mt-2 flex items-start gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+        <Info
+          className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700"
+          aria-hidden="true"
+        />
+        <span>
+          <strong className="text-slate-900">Tip:</strong> Just mention your
+          model, rough monthly requests, and task type — anything you skip will
+          be estimated and marked{" "}
+          <strong className="text-slate-900">Inferred</strong> for review.
+        </span>
+      </p>
+
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
         <span className="text-xs text-slate-500">
           {text.length}/{MAX_INTAKE_CHARS} characters
         </span>
         <div className="flex items-center gap-3">
           <a
             href="#workload-heading"
-            className="text-xs font-medium text-slate-600 hover:text-slate-900"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
           >
-            Skip AI — fill manually
+            Enter Manually
+            <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
           <button
             type="button"
@@ -141,12 +164,38 @@ export function PlainEnglishIntake({ onExtracted }: PlainEnglishIntakeProps) {
         </div>
       </div>
 
+      <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2">
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-900">
+          <Lightbulb
+            className="h-3.5 w-3.5 shrink-0 text-emerald-700"
+            aria-hidden="true"
+          />
+          Quick Examples:
+        </span>
+        {QUICK_EXAMPLES.map((ex) => (
+          <button
+            key={ex.label}
+            type="button"
+            onClick={() => {
+              setText(ex.prompt);
+              setNotice(null);
+            }}
+            className="rounded-full border border-emerald-200 bg-white px-2.5 py-1 text-xs font-medium text-emerald-800 hover:bg-emerald-100"
+          >
+            {ex.label}
+          </button>
+        ))}
+      </div>
+
       {notice && (
         <div
           role="status"
           className="mt-3 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900"
         >
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <AlertTriangle
+            className="mt-0.5 h-4 w-4 shrink-0"
+            aria-hidden="true"
+          />
           <span>{notice}</span>
         </div>
       )}
