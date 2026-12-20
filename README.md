@@ -17,6 +17,9 @@ TokenTrim is a free, no-login LLM API cost optimizer built for founders, CTOs, a
 ### 3. Shareable Public Report (PII Stripped)
 <img src="./screenshots/03-shared-report.png" alt="Shared Public Report" width="100%" />
 
+### 4. Workload Lines (CSV Import or Plain-English Extraction)
+<img src="./screenshots/04-workload.png" alt="TokenTrim workload lines populated from CSV import or plain-English extraction" width="100%" />
+
 ## Features
 - **6 Providers, 18 Models:** Flagship, mid-tier, and smallest models across OpenAI, Anthropic, Google (Gemini), Mistral, DeepSeek, and Groq (hosted open-weight).
 - **Plain-English AI Intake:** Extracts structured workload lines with "Inferred" field badges, Zod schema validation, review-before-calculate pause, and automatic fallback to the manual form.
