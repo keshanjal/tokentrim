@@ -99,3 +99,5 @@ npm test
 - `METRICS.md` — North Star metric, input metrics, and pivot thresholds
 - `LANDING_COPY.md` — Hero copy, mocked social proof, and 5 FAQs
 - `CUSTOMER_CONVERSATIONS.md` — Notes from 3 real interviews with LLM API buyers
+- `DEVLOG.md` — Engineering decision log, trade-offs, and debugging notes
+- `LAUNCH_POST.md` — Launch blog post and 5-tweet X thread (Bonus)

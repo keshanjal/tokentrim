@@ -9,6 +9,7 @@
   - Replaced Next.js `LayoutProps<"/">` with `Readonly<{ children: React.ReactNode }>` in `src/app/layout.tsx` so GitHub Actions `tsc --noEmit` passes green.
 - **Next:** Verify live `/r/[slug]` JSONB rendering, stabilize AI intake fallback, and commit GTM/unit-economics/metrics docs.
 
+
 ## Day 2 — 2026-12-17
 - **Shipped:** Committed `GTM.md`, `UNIT_ECONOMICS.md`, `METRICS.md`, `RETRO.md`, and `README.md`. Configured Upstash Redis (`Eviction OFF`, `10 req/hr` per IP, hard `$5/day` global cap) and verified live end-to-end report saving + email delivery.
 - **Bugs fixed & learned:**
@@ -30,6 +31,7 @@
   - Fixed 16-digit stress-test inputs overflowing KPI cards and Recharts axes by adding compact currency formatting (`Intl.NumberFormat` `notation: "compact"` for `>= $1M`), `min-w-0 overflow-hidden`, and realistic input upper bounds.
 - **Next:** Record demo video, add README screenshots, run Lighthouse Mobile audit, and gather real user feedback.
 
+
 ## Day 4 — 2026-12-19
 - **Shipped:**
   - Recorded and linked Loom demo walkthrough and embedded 3 product screenshots (`01-intake.png`, `02-result.png`, `03-shared-report.png`) in `README.md`.
@@ -45,9 +47,11 @@
 ## Day 5 — 2026-12-20
 - **Shipped:**
   - Completed all 3 real user discovery conversations in `CUSTOMER_CONVERSATIONS.md` (alongside Ryan Morrison's LinkedIn feedback) and added `USER_INTERVIEWS.md` pointing to `CUSTOMER_CONVERSATIONS.md`.
-  - Shipped final feedback-driven UI/UX upgrades across the full funnel:
-    - `PlainEnglishIntake.tsx`: Added 3 clickable **Quick Examples** pills (OpenAI, Claude, Gemini), styled Tip callout, and secondary **Enter Manually** button.
-    - `CsvUsageImport.tsx`: Upgraded card styling with mint spreadsheet icon badge, inline expected column hint, and expandable **View sample file →** inline preview.
+  - Shipped final feedback-driven UI/UX and dark-mode upgrades across the full funnel:
+    - `page.tsx` & `globals.css`: Consolidated Plain-English intake and CSV import into a single **2-tab intake card** (`Describe in Plain English` | `Import Usage CSV`), replaced the boxed 3-step bar with a borderless step strip, and fixed dark-mode hover contrast across secondary buttons.
+    - `PlainEnglishIntake.tsx`: Added 3 clickable inline **Quick Examples** pills (OpenAI, Claude, Gemini), a quiet 1-line **Tip** + character count below the textarea, and a secondary **Enter Manually** scroll link.
+    - `CsvUsageImport.tsx`: Added drag-and-drop + click-to-upload dropzone, **Download Sample CSV** button, inline expected column hint, and expandable **View sample file →** inline preview.
     - `WorkloadForm.tsx`: Upgraded to numbered mint header bars, subtle left emerald accent, inline field icons, and contextual `"Inferred"` fields banner.
-    - `ResultsView.tsx` & `/r/[slug]/page.tsx`: Added `-X%` savings pill, verified deterministic trust badge, Recharts axis/grid polish, 2×2 expandable calculation order & assumptions accordion, blank-label fallback (`Workload #N`), and matching card header on `/r/[slug]`.
+    - `ResultsView.tsx` & `/r/[slug]/page.tsx`: Added `-X%` savings pill, verified deterministic trust badge, solid Recharts X/Y axes and gridlines, 2×2 expandable calculation order & assumptions accordion, blank-label fallback (`Workload #N`), and matching card header on `/r/[slug]`.
+  - Updated all 4 screenshots (`screenshots/01-intake.png`–`04-workload.png`) and completed the Documentation Index in `README.md`.
 - **Verified:** Passed `npm run lint`, `npm run typecheck`, and `npm test` (10/10 Vitest tests), confirmed green GitHub Actions CI on `main`, confirmed all required root Markdown files exist, and verified ≥ 5 distinct calendar commit dates (`2026-12-16` to `2026-12-20`).
