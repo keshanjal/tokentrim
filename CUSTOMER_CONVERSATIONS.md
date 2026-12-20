@@ -51,6 +51,7 @@ Real user discovery feedback gathered to validate TokenTrim's workflow, assumpti
 ---
 
 ## Deferred to Roadmap (From User Feedback)
+- **Same-model multi-host pricing as a 6th lever (Ryan Morrison):** Requires maintaining verified multi-host price tables (e.g., DeepInfra, Together, Fireworks) per open-weight model; surfaced as a hosting tip for now rather than inventing unverified rates.
 - **Real-time spend tracking dashboard & forecasts (Conversation 1):** Out of scope for a free, no-login audit tool because live tracking requires storing user billing API keys or provider webhooks.
 - **Multi-turn AI follow-up questions during intake (Conversation 1):** Kept intake single-shot with editable `"Inferred"` badges to stay within the `30s` serverless budget and hard `$5/day` LLM spend cap.
-- **Same-model multi-host pricing as a 6th lever (Ryan Morrison):** Requires maintaining verified multi-host price tables (e.g., DeepInfra, Together, Fireworks) per open-weight model; surfaced as a hosting tip for now rather than inventing unverified rates.
+- **Percentage-only redacted share mode (Conversation 3):** Allow users to hide raw dollar spend and token volumes on `/r/[slug]` while keeping percentage savings visible for external sharing; deferred past Round 1 to keep the public report schema simple and focused on the core audit.
