@@ -10,6 +10,8 @@ TokenTrim catalogs **18 models across 6 providers** (Flagship, Mid-Tier, and Sma
 | **`good enough is fine`** | **Tier 1 or Tier 2** | Everyday production chat, RAG, summarization, and standard coding |
 | **`cheapest that works`** | **Tier 1, 2, or 3** | High-volume classification, extraction, tagging, and latency-sensitive routing |
 
+> **Code mapping note:** In `src/data/models.ts`, `taskScores` stores higher numbers for higher quality (`3` = Tier 1 Frontier, `2` = Tier 2 Strong/Mid-Tier, `1` = Tier 3 Small/Fast).
+
 ## Quality Tiers by Task Type
 
 ### 1. Chat (Support & Conversational)
@@ -64,12 +66,12 @@ TokenTrim catalogs **18 models across 6 providers** (Flagship, Mid-Tier, and Sma
 | **Mistral** | `Mistral Large 3` | Tier 1 | $0.50 | $1.50 | $0.05 | 50% off |
 | **Mistral** | `Mistral Medium` | Tier 2 | $0.40 | $2.00 | $0.15 | 50% off |
 | **Mistral** | `Mistral Small 4` | Tier 3 | $0.15 | $0.60 | $0.015 | 50% off |
-| **DeepSeek** | `DeepSeek V4 Pro` | Tier 1 | $1.32 | $3.96 | $0.044 | 50% off off-peak |
-| **DeepSeek** | `DeepSeek V3.2 (Legacy)` | Tier 2 | $0.28 | $0.42 | $0.028 | Legacy lineup |
-| **DeepSeek** | `DeepSeek V4.1 Flash` | Tier 3 | $0.30 | $1.20 | $0.006 | 50% off off-peak |
-| **Groq** | `Llama 3.3 70B Versatile` | Tier 1 | $0.59 | $0.79 | — | — |
-| **Groq** | `GPT-OSS 120B` | Tier 2 | $0.15 | $0.60 | — | Catalog rate (`openai/gpt-oss-120b`; Groq docs also list $0.33 / $0.71) |
-| **Groq** | `Llama 3.1 8B Instant` | Tier 3 | $0.05 | $0.08 | — | — |
+| **DeepSeek** | `DeepSeek V4 Pro` | Tier 1 | $1.32 | $3.96 | $0.044 | Off-peak only (`supportsBatch: false`) |
+| **DeepSeek** | `DeepSeek V3.2 (Legacy)` | Tier 2 | $0.28 | $0.42 | $0.028 | Legacy (`supportsBatch: false`) |
+| **DeepSeek** | `DeepSeek V4.1 Flash` | Tier 3 | $0.30 | $1.20 | $0.006 | Off-peak only (`supportsBatch: false`) |
+| **Groq** | `Llama 3.3 70B Versatile` | Tier 1 | $0.59 | $0.79 | $0.295 | 50% off |
+| **Groq** | `GPT-OSS 120B` | Tier 2 | $0.15 | $0.60 | $0.075 | 50% off (Groq docs also list $0.33 / $0.71) |
+| **Groq** | `Llama 3.1 8B Instant` | Tier 3 | $0.05 | $0.08 | $0.025 | 50% off |
 
 ## Sources & Benchmarks
 - **Public Leaderboards & Analysis:**
