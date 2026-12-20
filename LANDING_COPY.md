@@ -13,7 +13,7 @@
 
 ## FAQ
 1. **Is my data stored?**
-   No workload data is stored on our servers unless you explicitly click "Email & Create Shareable Link" after viewing your results. Your form inputs stay in your browser's `localStorage`, and uploaded usage CSVs are parsed 100% locally in your browser with zero server upload.
+   No workload data is stored on our servers unless you explicitly click "Email & Create Shareable Link" after viewing your results. Your form inputs stay in your browser's`localStorage`,and uploaded usage CSVs are parsed 100% locally in your browser with zero server upload.
 2. **How accurate is this?**
    Calculations use deterministic math against official published per-token rates from all six providers (linked in `PRICING_SOURCES.md`). Your actual savings depend on your exact token distribution and cache-hit rate.
 3. **Do I need an account or API key to use TokenTrim?**
