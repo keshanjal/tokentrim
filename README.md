@@ -6,7 +6,7 @@ TokenTrim is a free, no-login LLM API cost optimizer built for founders, CTOs, a
 **Repository:** https://github.com/keshanjal/tokentrim
 
 ## Screenshots & Demo Video
-- **Demo Video:** [Watch the walkthrough on Loom](https://www.loom.com/share/a13e78b8e9dd417b971362e1756cd4e4)
+- **Demo Video:** [Watch the walkthrough on Loom](https://www.loom.com/share/de20a00794c04f3b8047098c28e6c7d6)
 
 ### 1. Plain-English AI Intake & Workload Form
 <img src="./screenshots/01-intake.png" alt="Plain-English Intake and Workload Form" width="100%" />
